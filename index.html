@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9세 성장기 맞춤 레시피북 (통합본)</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <style>
+        :root {
+            --primary: #2E7D32;   /* 짙은 초록 (건강) */
+            --primary-light: #E8F5E9;
+            --secondary: #FF8F00; /* 오렌지 (식욕) */
+            --bg: #F5F7FA;
+            --card-bg: #FFFFFF;
+            --text-main: #2d3436;
+            --text-sub: #636e72;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* 헤더 영역 */
+        header {
+            background: linear-gradient(135deg, var(--primary), #66BB6A);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(46, 125, 50, 0.2);
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        /* 섹션 타이틀 */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+        }
+        
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 24px;
+            background-color: var(--secondary);
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+
+        /* --- 장보기 리스트 스타일 (New) --- */
+        .shopping-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .shopping-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+
+        .shopping-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .shopping-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 10px;
+        }
+
+        .shopping-icon {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+
+        .shopping-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .shopping-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-sub);
+        }
+
+        .shopping-list li {
+            margin-bottom: 6px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .shopping-list li::before {
+            content: '•';
+            color: var(--secondary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* --- 레시피 카드 스타일 --- */
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .cat-meal { background-color: #E8F5E9; color: #2E7D32; }
+        .cat-snack { background-color: #FFF3E0; color: #E65100; }
+        .cat-noodle { background-color: #E3F2FD; color: #1565C0; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin: 0 0 10px;
+            color: var(--text-main);
+        }
+
+        .ingredients-box {
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--secondary);
+            padding: 12px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            margin-bottom: 20px;
+        }
+
+        .steps-box {
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .steps-box ol {
+            padding-left: 20px;
+            margin: 0;
+        }
+        
+        .steps-box li {
+            margin-bottom: 8px;
+        }
+
+        .tip-box {
+            margin-top: auto;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            background-color: rgba(46, 125, 50, 0.05);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .youtube-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #FF0000;
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        
+        .youtube-link:hover {
+            background-color: #CC0000;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.5rem; }
+            .container { padding: 0 15px 40px; }
+            .shopping-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🥗 9세 성장기 맞춤 레시피북</h1>
+    <p>장보기부터 요리까지 한 번에 끝내는 건강 식단</p>
+</header>
+
+<div class="container">
+    
+    <h2 class="section-title">주재료별 장보기 체크리스트</h2>
+    <div class="shopping-grid">
+        <div class="shopping-card">
+            <div class="shopping-header">
+                <span class="shopping-icon">🥚</span>
+                <h3 class="shopping-title">계란 (1판 30구)</h3>
+            </div>
+            <ul class="shopping-list">
+                <li><strong>활용도 1위!</strong> 밥과 빵을 대신합니다.</li>
+                <li>키토김밥, 오꼬노미야끼 반죽</li>
+                <li>에그인헬, 길거리토스트, 에그머핀</li>
+            </ul>
+        </div>
+
+        <div class="shopping-card">
+            <div class="shopping-header">
+                <span class="shopping-icon">⬜</span>
+                <h3 class="shopping-title">두부 & 두부면</h3>
+            </div>
+            <ul class="shopping-list">
+                <li><strong>면 요리 필수!</strong> 두부면 2~3팩</li>
+                <li>부침용 두부 (만두소, 미트볼, 스틱용)</li>
+                <li>유부초밥 키트 (두부 넣어 밥 대신)</li>
+            </ul>
+        </div>
+
+        <div class="shopping-card">
+            <div class="shopping-header">
+                <span class="shopping-icon">🥩</span>
+                <h3 class="shopping-title">고기류 (다짐육 & 정육)</h3>
+            </div>
+            <ul class="shopping-list">
+                <li>다짐육(소/돼지): 볶음밥, 짜장, 만두</li>
+                <li>닭다리 정육: 너겟용 (껍질 제거)</li>
+                <li>얇은 소고기: 숙주찜용 (차돌/우삼겹)</li>
+            </ul>
+        </div>
+
+        <div class="shopping-card">
+            <div class="shopping-header">
+                <span class="shopping-icon">🌾</span>
+                <h3 class="shopping-title">오트밀 & 곤약</h3>
+            </div>
+            <ul class="shopping-list">
+                <li>오트밀 (퀵오트/롤드오트): 밥, 빵가루 대용</li>
+                <li>곤약쌀 또는 곤약밥: 볶음밥용</li>
+                <li>곤약떡: 떡볶이용</li>
+            </ul>
+        </div>
+
+        <div class="shopping-card">
+            <div class="shopping-header">
+                <span class="shopping-icon">🥬</span>
+                <h3 class="shopping-title">채소 & 기타</h3>
+            </div>
+            <ul class="shopping-list">
+                <li>양배추(필수), 숙주, 고구마, 컬리플라워</li>
+                <li>소스: 알룰로스, 토마토소스, 굴소스</li>
+                <li>그릭요거트 (간식용)</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="section-title">상세 레시피 20선</h2>
+    <div class="recipe-grid">
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/D32F2F/FFFFFF?text=두부면+파스타&font=roboto" alt="두부면 파스타" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-noodle">면요리 대체</span>
+                <h2 class="card-title">1. 두부면 토마토 파스타</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 두부면 1팩(얇은면), 다진 소고기 50g, 저당 토마토 소스 1컵, 양파 1/4개, 편마늘, 방울토마토
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>두부면을 체에 밭쳐 흐르는 물에 헹군 뒤 물기를 꽉 짭니다.</li>
+                        <li>팬에 올리브유를 두르고 마늘과 다진 양파, 소고기를 볶습니다.</li>
+                        <li>고기가 익으면 토마토 소스와 반으로 자른 방울토마토를 넣고 끓입니다.</li>
+                        <li>소스가 끓으면 두부면을 넣고 1~2분간 간이 배도록 볶습니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 마지막에 파마산 치즈 가루를 뿌리면 풍미가 살아나요!</div>
+                <a href="https://www.youtube.com/results?search_query=두부면+토마토+파스타" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/FF9800/FFFFFF?text=오트밀+치킨너겟&font=roboto" alt="오트밀 치킨" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-meal">메인 반찬</span>
+                <h2 class="card-title">2. 닭다리살 오트밀 너겟</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 닭다리 정육 200g(껍질 제거), 퀵오트밀 1컵, 계란 1개, 전분 2큰술, 우유, 소금, 후추
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>닭다리살은 한입 크기로 잘라 우유, 소금, 후추에 10분간 재웁니다.</li>
+                        <li>오트밀은 믹서에 살짝 갈아 입자를 작게 만듭니다.</li>
+                        <li>닭고기의 물기를 닦고 <strong>전분 → 계란물 → 오트밀</strong> 순서로 옷을 입힙니다.</li>
+                        <li>에어프라이어 180도에서 15분간(중간에 뒤집기) 굽습니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 오일 스프레이를 살짝 뿌리면 더 바삭해집니다.</div>
+                <a href="https://www.youtube.com/results?search_query=다이어트+오트밀+치킨" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/FFC107/333333?text=계란폭탄+김밥&font=roboto" alt="키토 김밥" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-meal">밥 대체</span>
+                <h2 class="card-title">3. 밥 없는 계란 김밥</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 김밥김 2장, 계란 4개, 당근 1/4개, 시금치(또는 오이), 치즈 2장, 맛살(선택)
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>계란 지단을 얇게 여러 장 부쳐 식힌 후 가늘게 채 썹니다. (밥 역할)</li>
+                        <li>당근은 채 썰어 볶고, 시금치는 데쳐서 물기를 짭니다.</li>
+                        <li>김 위에 밥 대신 채 썬 계란 지단을 아주 풍성하게 깝니다.</li>
+                        <li>가운데에 치즈와 속재료를 넣고 단단하게 말아줍니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 김 끝부분에 물을 묻혀야 잘 붙습니다.</div>
+                <a href="https://www.youtube.com/results?search_query=키토김밥+만들기" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/8D6E63/FFFFFF?text=포두부+만두&font=roboto" alt="포두부 만두" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-meal">메인 반찬</span>
+                <h2 class="card-title">4. 포두부 야채 만두</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 포두부(쌈두부) 1팩, 다진 고기 150g, 두부 1/2모, 부추, 숙주, 굴소스
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>두부는 면보로 물기를 꽉 짜고, 부추와 숙주는 잘게 다집니다.</li>
+                        <li>볼에 고기, 으깬 두부, 야채, 굴소스, 다진 마늘을 넣고 치댑니다.</li>
+                        <li>포두부 가운데에 만두소를 넣고 네모나게 접습니다.</li>
+                        <li>팬에 기름을 두르고 약불에서 노릇하게 굽습니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 포두부는 밀가루가 없어 탄수화물이 거의 '0'입니다.</div>
+                <a href="https://www.youtube.com/results?search_query=포두부+만두" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/795548/FFFFFF?text=두부+유부초밥&font=roboto" alt="두부 유부초밥" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-meal">밥 대체</span>
+                <h2 class="card-title">5. 두부 유부초밥</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 사각 유부피, 단단한 두부 1모, 다진 소고기 볶음 50g, 검은깨
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>두부는 면보에 짜서 물기를 최대한 제거합니다.</li>
+                        <li>마른 팬에 으깬 두부를 넣고 볶아 수분을 날려 '밥'처럼 만듭니다.</li>
+                        <li>볶은 두부에 다진 소고기, 검은깨를 섞습니다.</li>
+                        <li>조미액을 꽉 짠 유부피 안에 두부소를 채워 넣습니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 유부를 끓는 물에 살짝 데치면 당분을 더 줄일 수 있어요.</div>
+                <a href="https://www.youtube.com/results?search_query=두부+유부초밥" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/81C784/FFFFFF?text=양배추+오꼬노미야끼&font=roboto" alt="양배추전" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-snack">채소 간식</span>
+                <h2 class="card-title">6. 양배추 오꼬노미야끼</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 양배추 채 썬 것 150g, 계란 2개, 새우살(선택), 가쓰오부시, 저당 소스
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>양배추를 최대한 얇게 채 썹니다.</li>
+                        <li>볼에 양배추, 계란 2개, 소금 한 꼬집을 넣고 잘 섞습니다.</li>
+                        <li>기름 두른 팬에 반죽을 도톰하게 올리고 새우를 박아 앞뒤로 익힙니다.</li>
+                        <li>접시에 담아 마요네즈와 소스를 뿌리고 가쓰오부시를 올립니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 뒤집을 때 접시를 대고 뒤집으면 모양이 안 망가져요.</div>
+                <a href="https://www.youtube.com/results?search_query=다이어트+오꼬노미야끼" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/E53935/FFFFFF?text=에그+인+헬&font=roboto" alt="에그 인 헬" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-meal">아침 식사</span>
+                <h2 class="card-title">7. 에그 인 헬 (샥슈카)</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 계란 2개, 토마토 소스 1컵, 양파, 파프리카, 햄, 피자 치즈
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>양파, 파프리카, 햄을 잘게 다져 볶습니다.</li>
+                        <li>토마토 소스와 물 1/3컵을 넣고 자작하게 끓입니다.</li>
+                        <li>소스가 끓으면 계란 2개를 깨뜨려 넣습니다.</li>
+                        <li>치즈를 뿌리고 뚜껑을 덮어 계란이 반숙이 될 때까지 익힙니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 통밀빵 한 조각을 곁들여 찍어 먹으면 최고입니다.</div>
+                <a href="https://www.youtube.com/results?search_query=에그인헬+레시피" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/5D4037/FFFFFF?text=곤약+소고기+볶음밥&font=roboto" alt="곤약 볶음밥" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-meal">밥 대체</span>
+                <h2 class="card-title">8. 곤약 소고기 볶음밥</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 밥 1/2공기 + 곤약쌀 1/2공기, 다진 소고기 80g, 대파, 당근, 굴소스
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>팬에 기름을 두르고 다진 대파와 소고기를 볶아 파기름을 냅니다.</li>
+                        <li>잘게 썬 당근 등 채소를 넣고 볶습니다.</li>
+                        <li>곤약밥을 넣고 밥알이 뭉치지 않게 센 불에서 볶습니다.</li>
+                        <li>굴소스와 참기름으로 간을 맞춰 마무리합니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 곤약쌀은 수분이 많아 센 불에 볶아야 질척이지 않습니다.</div>
+                <a href="https://www.youtube.com/results?search_query=곤약+볶음밥" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/FFA000/FFFFFF?text=떠먹는+고구마+피자&font=roboto" alt="고구마 피자" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-snack">건강 간식</span>
+                <h2 class="card-title">9. 떠먹는 고구마 피자</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 삶은 고구마 2개, 토마토 소스, 피자 치즈, 옥수수 콘, 양파, 햄
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>삶은 고구마를 으깨서 오븐 용기 바닥에 평평하게 깝니다.</li>
+                        <li>고구마 위에 토마토 소스를 얇게 펴 바릅니다.</li>
+                        <li>다진 양파, 옥수수, 햄을 올리고 피자 치즈를 듬뿍 뿌립니다.</li>
+                        <li>전자레인지(3분)나 에어프라이어(180도 5분)에 치즈가 녹을 때까지 돌립니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 밀가루 도우가 없어 소화가 아주 잘 됩니다.</div>
+                <a href="https://www.youtube.com/results?search_query=노오븐+고구마+피자" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/9C27B0/FFFFFF?text=요거트+아이스크림&font=roboto" alt="요거트 바크" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-snack">디저트</span>
+                <h2 class="card-title">10. 무설탕 그릭요거트 바크</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 그릭요거트(꾸덕한 것), 냉동 블루베리/딸기, 견과류, 알룰로스
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>그릭요거트에 알룰로스를 섞어 단맛을 냅니다.</li>
+                        <li>쟁반에 종이 호일을 깔고 요거트를 1cm 두께로 펴 바릅니다.</li>
+                        <li>과일과 견과류를 콕콕 박아 장식합니다.</li>
+                        <li>냉동실에서 2시간 이상 얼린 뒤 손으로 뚝뚝 부러뜨려 먹습니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 시판 아이스크림 대신 줄 수 있는 최고의 간식입니다.</div>
+                <a href="https://www.youtube.com/results?search_query=요거트+바크+만들기" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/3E2723/FFFFFF?text=두부면+짜장면&font=roboto" alt="두부면 짜장면" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-noodle">면요리 대체</span>
+                <h2 class="card-title">11. 두부면 짜장면</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 두부면, 춘장, 다진 돼지고기, 양파 1개(많이), 양배추, 알룰로스
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>기름을 넉넉히 두르고 춘장을 볶아 따로 덜어둡니다.</li>
+                        <li>팬에 고기와 양파, 양배추를 넣고 양파가 갈색이 될 때까지 충분히 볶습니다.</li>
+                        <li>볶은 춘장과 물 약간, 알룰로스를 넣고 끓여 소스를 만듭니다.</li>
+                        <li>물기 뺀 두부면을 넣고 소스가 잘 묻도록 비비듯 볶습니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 양파를 오래 볶으면 설탕 없이도 단맛이 납니다.</div>
+                <a href="https://www.youtube.com/results?search_query=두부면+짜장면" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/FF7043/FFFFFF?text=로제+곤약+떡볶이&font=roboto" alt="곤약 떡볶이" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-snack">분식 대체</span>
+                <h2 class="card-title">12. 로제 곤약 떡볶이</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 곤약 현미떡, 비엔나 소세지, 우유 200ml, 토마토소스 2T, 고추장 0.5T, 치즈
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>곤약떡은 끓는 물에 식초를 넣고 데쳐 특유의 냄새를 없앱니다.</li>
+                        <li>팬에 우유, 토마토소스, 고추장을 풀고 끓입니다.</li>
+                        <li>소스가 끓으면 곤약떡과 칼집 낸 소세지를 넣고 졸입니다.</li>
+                        <li>국물이 걸쭉해지면 치즈를 넣고 불을 끕니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 스트링 치즈를 떡 크기로 잘라 넣으면 아이가 좋아해요.</div>
+                <a href="https://www.youtube.com/results?search_query=다이어트+로제+떡볶이" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/FBC02D/FFFFFF?text=컬리플라워+맥앤치즈&font=roboto" alt="맥앤치즈" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-meal">채소 요리</span>
+                <h2 class="card-title">13. 컬리플라워 맥앤치즈</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 컬리플라워 1/2송이, 체다치즈 2장, 모짜렐라 치즈, 우유 100ml, 버터 소량
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>컬리플라워를 마카로니 크기로 작게 자른 뒤 끓는 물에 푹 삶습니다. (부드럽게)</li>
+                        <li>물을 버리고 우유, 버터, 체다치즈를 넣어 약불에서 녹입니다.</li>
+                        <li>소스가 걸쭉해지면 삶은 컬리플라워와 섞어줍니다.</li>
+                        <li>마지막에 모짜렐라 치즈를 뿌려 녹입니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 컬리플라워 풋내가 나지 않게 푹 익히는 것이 핵심!</div>
+                <a href="https://www.youtube.com/results?search_query=키토+맥앤치즈" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/8BC34A/FFFFFF?text=양배추+토스트&font=roboto" alt="길거리 토스트" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-meal">아침 식사</span>
+                <h2 class="card-title">14. 빵 없는 길거리 토스트</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 양배추 채 썬 것(많이), 계란 2개, 슬라이스 햄, 치즈, 저당 케첩
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>양배추 채와 계란 2개를 섞어 반죽을 만듭니다.</li>
+                        <li>팬에 버터를 두르고 반죽을 식빵 모양처럼 네모나고 두툼하게 2개 부칩니다.</li>
+                        <li>부쳐진 패티 사이에 햄과 치즈를 넣습니다.</li>
+                        <li>저당 케첩이나 머스타드를 살짝 뿌려 완성합니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 빵보다 훨씬 아삭하고 고소해서 아이들이 잘 먹어요.</div>
+                <a href="https://www.youtube.com/results?search_query=양배추+토스트+다이어트" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/FFEB3B/333333?text=바나나+팬케이크&font=roboto" alt="팬케이크" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-snack">건강 간식</span>
+                <h2 class="card-title">15. 바나나 오트밀 팬케이크</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 잘 익은 바나나 1개, 계란 2개, 오트밀 가루 3큰술, 시나몬 파우더
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>바나나를 포크로 으깬 뒤 계란, 오트밀 가루를 넣고 섞습니다.</li>
+                        <li>코팅 팬을 달구고 기름을 아주 조금만 두릅니다.</li>
+                        <li>반죽을 숟가락으로 작게 떠서 올리고 약불로 굽습니다.</li>
+                        <li>표면에 기포가 보글보글 올라오면 뒤집어서 익힙니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 검은 반점이 생긴 달콤한 바나나를 쓰세요.</div>
+                <a href="https://www.youtube.com/results?search_query=바나나+오트밀+팬케이크" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/A1887F/FFFFFF?text=소고기+숙주찜&font=roboto" alt="소고기 숙주찜" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-meal">메인 반찬</span>
+                <h2 class="card-title">16. 소고기 숙주 찜</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 숙주나물 1봉지, 얇은 소고기(우삼겹/차돌/샤브용) 200g, 폰즈 소스
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>넓은 냄비나 찜기에 씻은 숙주나물을 두툼하게 깝니다.</li>
+                        <li>숙주 위에 소고기를 겹치지 않게 넓게 펼쳐 올립니다.</li>
+                        <li>뚜껑을 덮고 중불에서 약 7~10분간, 고기가 익을 때까지 찝니다.</li>
+                        <li>고기와 숙주를 집어 폰즈 소스에 찍어 먹습니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 고기 육즙이 숙주에 배어들어 채소 맛이 훌륭해집니다.</div>
+                <a href="https://www.youtube.com/results?search_query=차돌박이+숙주찜" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/EFEBE9/333333?text=오트밀+리조또&font=roboto" alt="오트밀 리조또" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-meal">밥 대체</span>
+                <h2 class="card-title">17. 오트밀 버섯 크림 리조또</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 오트밀 40g, 우유 150ml, 양파, 버섯, 슬라이스 치즈 1장, 다진 마늘
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>냄비에 기름을 두르고 다진 마늘, 양파, 버섯을 볶습니다.</li>
+                        <li>양파가 투명해지면 우유와 오트밀을 넣고 끓입니다.</li>
+                        <li>오트밀이 퍼지고 농도가 걸쭉해지면 치즈를 넣고 녹입니다.</li>
+                        <li>소금과 후추로 간을 맞춥니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 납작한 '롤드 오트'를 쓰면 씹는 식감이 좋습니다.</div>
+                <a href="https://www.youtube.com/results?search_query=오트밀+크림+리조또" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/FFF176/333333?text=두부+치즈스틱&font=roboto" alt="두부 스틱" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-snack">건강 간식</span>
+                <h2 class="card-title">18. 에어프라이어 두부 스틱</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 부침용 두부 1/2모, 파마산 치즈가루, 파슬리, 소금, 올리브유
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>두부를 손가락 굵기로 길게 썰어 키친타월로 물기를 완전히 제거합니다.</li>
+                        <li>비닐봉지에 두부, 소금, 파마산 치즈가루, 파슬리, 올리브유를 넣고 흔듭니다.</li>
+                        <li>에어프라이어에 겹치지 않게 놓고 180도에서 15~20분간 굽습니다.</li>
+                        <li>겉면이 갈색이 되고 단단해질 때까지 구워야 식감이 좋습니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 겉바속쫄! 케첩에 찍어 먹으면 치즈스틱 같아요.</div>
+                <a href="https://www.youtube.com/results?search_query=두부+에어프라이어+과자" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/6D4C41/FFFFFF?text=수제+미트볼&font=roboto" alt="미트볼" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-meal">메인 반찬</span>
+                <h2 class="card-title">19. 수제 토마토 미트볼</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 다짐육 200g, 두부 1/4모, 양파, 소금, 후추, 토마토 소스
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>두부는 물기를 꽉 짜서 으깨고, 양파는 잘게 다집니다.</li>
+                        <li>볼에 고기, 두부, 양파, 소금, 후추를 넣고 끈기가 생길 때까지 치댑니다.</li>
+                        <li>동글동글하게 빚어 팬에 굴려가며 익힙니다.</li>
+                        <li>고기가 익으면 토마토 소스를 붓고 약불에서 살짝 졸입니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 한 번에 많이 만들어 냉동해두면 유용합니다.</div>
+                <a href="https://www.youtube.com/results?search_query=두부+미트볼+만들기" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://placehold.co/600x400/FFCC80/333333?text=미니+에그머핀&font=roboto" alt="에그 머핀" class="card-img">
+            <div class="card-body">
+                <span class="category-badge cat-meal">아침 식사</span>
+                <h2 class="card-title">20. 미니 에그 머핀</h2>
+                <div class="ingredients-box">
+                    <strong>재료:</strong> 계란 3개, 우유, 자투리 채소(브로콜리 등), 베이컨, 머핀틀(종이컵)
+                </div>
+                <div class="steps-box">
+                    <ol>
+                        <li>머핀 틀이나 잘라낸 종이컵 안쪽에 오일을 살짝 바릅니다.</li>
+                        <li>다진 채소와 베이컨을 틀 안에 조금씩 담습니다.</li>
+                        <li>계란에 우유를 섞은 계란물을 틀의 80%까지만 붓습니다.</li>
+                        <li>오븐이나 에어프라이어 170도에서 15분간 굽습니다.</li>
+                    </ol>
+                </div>
+                <div class="tip-box">💡 Tip: 냉장고에 뒀다가 아침에 전자레인지 30초면 땡!</div>
+                <a href="https://www.youtube.com/results?search_query=다이어트+에그+머핀" target="_blank" class="youtube-link">▶ 유튜브 레시피 보기</a>
+            </div>
+        </article>
+
+    </div>
+</div>
+
+</body>
+</html>
